@@ -1,0 +1,344 @@
+[
+    {
+        "id": "991d7141671bb60b",
+        "type": "tab",
+        "label": "Status Gate Real-time",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "df2f55d9014a5596",
+        "type": "mqtt in",
+        "z": "991d7141671bb60b",
+        "name": "",
+        "topic": "iot05/kra/gate/status",
+        "qos": "2",
+        "datatype": "json",
+        "broker": "e35d2ea32c122f29",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 330,
+        "y": 320,
+        "wires": [
+            [
+                "079c59ae262db567"
+            ]
+        ]
+    },
+    {
+        "id": "079c59ae262db567",
+        "type": "function",
+        "z": "991d7141671bb60b",
+        "name": "function 1",
+        "func": "const d = msg.payload || {};\nconst online = d.online === true;\n\nreturn [\n    { payload: online ? \"ONLINE\" : \"OFFLINE\" },\n    { payload: online ? (d.state || \"-\") : \"-\" },\n    { payload: online ? (d.dir || \"-\") : \"-\" },\n    { payload: online ? (d.presence ? \"ADA ORANG\" : \"KOSONG\") : \"-\" },\n    { payload: online && d.dist !== undefined ? Number(d.dist) : 0 }\n];",
+        "outputs": 5,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 320,
+        "wires": [
+            [
+                "9f610d6c9a8d8e76"
+            ],
+            [
+                "15a8e3c0338f0575"
+            ],
+            [
+                "63beb2d9c43e10ce"
+            ],
+            [
+                "acabeb725c9cd6cb"
+            ],
+            [
+                "a383d8478466f35a"
+            ]
+        ]
+    },
+    {
+        "id": "9f610d6c9a8d8e76",
+        "type": "ui-text",
+        "z": "991d7141671bb60b",
+        "group": "ea05ebfc6dd55e04",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "name": "Koneksi",
+        "label": "Koneksi",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 880,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "15a8e3c0338f0575",
+        "type": "ui-text",
+        "z": "991d7141671bb60b",
+        "group": "ea05ebfc6dd55e04",
+        "order": 2,
+        "width": "3",
+        "height": "1",
+        "name": "State Gate    ",
+        "label": "State Gate    ",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 890,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "63beb2d9c43e10ce",
+        "type": "ui-text",
+        "z": "991d7141671bb60b",
+        "group": "ea05ebfc6dd55e04",
+        "order": 3,
+        "width": "3",
+        "height": "1",
+        "name": "Arah Aktif",
+        "label": "Arah Aktif",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 880,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "acabeb725c9cd6cb",
+        "type": "ui-text",
+        "z": "991d7141671bb60b",
+        "group": "ea05ebfc6dd55e04",
+        "order": 4,
+        "width": "3",
+        "height": "1",
+        "name": "Sensor Ultrasonik",
+        "label": "Sensor Ultrasonik",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 910,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "a383d8478466f35a",
+        "type": "ui-gauge",
+        "z": "991d7141671bb60b",
+        "name": "Jarak",
+        "group": "ea05ebfc6dd55e04",
+        "order": 5,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "6",
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Jarak (cm)",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "cm",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "50",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "150",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "200",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 870,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e35d2ea32c122f29",
+        "type": "mqtt-broker",
+        "name": "HiveMQ",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ea05ebfc6dd55e04",
+        "type": "ui-group",
+        "name": "Status Gate",
+        "page": "9459205327cfb8ac",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "9459205327cfb8ac",
+        "type": "ui-page",
+        "name": "Kereta Rapid Access Gate",
+        "ui": "d9fb900896b6a437",
+        "path": "/charles",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "769860caf6568216",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "d9fb900896b6a437",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "769860caf6568216",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "ef7df02db7481264",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.36.1"
+        }
+    }
+]
